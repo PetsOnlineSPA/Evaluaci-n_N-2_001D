@@ -32,15 +32,19 @@ export default function Servicios() {
 
       <div className="row">
         {serviciosFiltrados.map((srv) => (
-          <div key={srv.id} className="col-md-4 mb-3">
-            <div className="card">
+          <div key={srv.id} className="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div className="card h-100 shadow-sm">
               <div className="card-body text-center">
+                <img
+                  src={srv.imageUrl}
+                  alt={srv.nombre}
+                  className="img-fluid rounded mb-2"
+                  style={{ height: "180px", objectFit: "cover" }}
+                />
                 <h5>{srv.nombre}</h5>
                 <p className="text-muted">{srv.tipo}</p>
                 <p>${srv.precio}</p>
-                <button className="btn btn-primary" onClick={add}>
-                  Añadir al contador
-                </button>
+                <button className="btn btn-primary">Reservar</button>
               </div>
             </div>
           </div>
